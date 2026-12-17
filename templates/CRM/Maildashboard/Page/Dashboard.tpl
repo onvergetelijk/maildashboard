@@ -107,10 +107,10 @@
       </div>
 
       {foreach from=$dashboard.reminder_cards item=c}
-      <div class="md-card"{if $c.tooltip} title="{$c.tooltip}"{/if}>
+      <div class="md-card"{if !empty($c.tooltip)} title="{$c.tooltip}"{/if}>
         <h3>{$c.title}</h3>
         <div class="val {if $c.status eq 'ok'}md-ok{elseif $c.status eq 'warn'}md-warn{/if}">{$c.value}</div>
-        <div>{$c.sub|default:'&nbsp;'}</div>
+        <div>{if !empty($c.sub)}{$c.sub}{else}&nbsp;{/if}</div>
       </div>
       {/foreach}
     </div>
@@ -199,10 +199,10 @@
         <div>{ts domain='maildashboard' 1=$ml.throttle_ms}per cron run · %1 ms between mails{/ts}</div>
       </div>
       {foreach from=$dashboard.mailing_cards item=c}
-      <div class="md-card"{if $c.tooltip} title="{$c.tooltip}"{/if}>
+      <div class="md-card"{if !empty($c.tooltip)} title="{$c.tooltip}"{/if}>
         <h3>{$c.title}</h3>
         <div class="val {if $c.status eq 'ok'}md-ok{elseif $c.status eq 'warn'}md-warn{/if}">{$c.value}</div>
-        <div>{$c.sub|default:'&nbsp;'}</div>
+        <div>{if !empty($c.sub)}{$c.sub}{else}&nbsp;{/if}</div>
       </div>
       {/foreach}
     </div>
