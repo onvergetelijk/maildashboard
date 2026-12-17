@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: maildashboard\n"
+"PO-Revision-Date: 2026-12-17 12:00+0100\n"
+"Last-Translator: Onvergetelijke Zomerkampen\n"
+"Language-Team: Dutch\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Resume all mail"
+msgstr "Hervat alle mail"
+
+msgid "Pause all mail"
+msgstr "Pauzeer alle mail"
+
+msgid "MAIL PAUSED"
+msgstr "MAILPAUZE"
+
+msgid "reminders"
+msgstr "herinneringen"
+
+msgid "paused"
+msgstr "gepauzeerd"
+
+msgid "active"
+msgstr "actief"
+
+msgid "mailings"
+msgstr "mailings"
+
+msgid "none"
+msgstr "geen"
+
+msgid "Mail sent directly, such as confirmations, is not affected."
+msgstr "Mails die direct worden verstuurd, zoals bevestigingen, lopen gewoon door."
+
+msgid "Reminders"
+msgstr "Herinneringen"
+
+msgid "Mailings"
+msgstr "Mailings"
+
+msgid "Pause state"
+msgstr "Pauzestand"
+
+msgid "via batchreminders"
+msgstr "via batchreminders"
+
+msgid "via the Send Scheduled Reminders job"
+msgstr "via de cronjob Send Scheduled Reminders"
+
+msgid "Last sent"
+msgstr "Laatst verstuurd"
+
+msgid "%1 min ago"
+msgstr "%1 min geleden"
+
+msgid "never"
+msgstr "nooit"
+
+msgid "Total in queue"
+msgstr "Totaal in wachtrij"
+
+msgid "across %1 reminder(s)"
+msgstr "over %1 herinnering(en)"
+
+msgid "Batch size"
+msgstr "Batchgrootte"
+
+msgid "per cron run (batchreminders)"
+msgstr "per cron-run (batchreminders)"
+
+msgid "Based on the actual sending rate of the last 6 hours; pauses are left out."
+msgstr "Op basis van het werkelijke verzendtempo van de laatste 6 uur; pauzes tellen niet mee."
+
+msgid "ETA"
+msgstr "Eindtijd"
+
+msgid "in %1 · %2 per minute"
+msgstr "over %1 · %2 per minuut"
+
+msgid "no estimate while paused"
+msgstr "geen schatting tijdens een pauze"
+
+msgid "queue empty"
+msgstr "wachtrij leeg"
+
+msgid "unknown"
+msgstr "onbekend"
+
+msgid "no recent sending rate yet"
+msgstr "nog geen recent verzendtempo"
+
+msgid "A reminder sends its own copy of the text, not the message template. Until that copy is updated, the old text goes out."
+msgstr "Een herinnering verstuurt haar eigen kopie van de tekst, niet het sjabloon. Tot die kopie is bijgewerkt, gaat de oude tekst uit."
+
+msgid "Template sync"
+msgstr "Sjabloon-sync"
+
+msgid "%1 differ"
+msgstr "%1 wijken af"
+
+msgid "in sync"
+msgstr "gelijk"
+
+msgid "reminder text differs from its template"
+msgstr "tekst van de herinnering wijkt af van het sjabloon"
+
+msgid "all active reminders match their template"
+msgstr "alle actieve herinneringen gelijk aan hun sjabloon"
+
+msgid "Reminder text differs from its template (still sending the old text)"
+msgstr "Tekst van de herinnering wijkt af van het sjabloon (verstuurt nu nog de oude tekst)"
+
+msgid "Queue per reminder"
+msgstr "Wachtrij per herinnering"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Reminder"
+msgstr "Herinnering"
+
+msgid "Template"
+msgstr "Sjabloon"
+
+msgid "Offset"
+msgstr "Offset"
+
+msgid "Waiting"
+msgstr "Wachtend"
+
+msgid "Next run"
+msgstr "Volgende run"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "inactive"
+msgstr "inactief"
+
+msgid "blocked"
+msgstr "geblokkeerd"
+
+msgid "waiting"
+msgstr "wacht"
+
+msgid "No reminders in the queue."
+msgstr "Geen herinneringen in de wachtrij."
+
+msgid "Recently sent (last 3 hours)"
+msgstr "Recent verstuurd (laatste 3 uur)"
+
+msgid "Nothing sent in the last 3 hours."
+msgstr "Niets verstuurd in de laatste 3 uur."
+
+msgid "Scheduled or running"
+msgstr "Gepland of bezig"
+
+msgid "%1 paused"
+msgstr "%1 gepauzeerd"
+
+msgid "nothing paused"
+msgstr "niets gepauzeerd"
+
+msgid "Last delivery"
+msgstr "Laatste aflevering"
+
+msgid "none in this list"
+msgstr "geen in deze lijst"
+
+msgid "Set in Administer > CiviMail > Mailer Settings."
+msgstr "In te stellen bij Beheer > CiviMail > Mailer Settings."
+
+msgid "per cron run · %1 ms between mails"
+msgstr "per cron-run · %1 ms tussen mails"
+
+msgid "Mailing"
+msgstr "Mailing"
+
+msgid "Scheduled"
+msgstr "Gepland"
+
+msgid "Progress"
+msgstr "Voortgang"
+
+msgid "Delivered"
+msgstr "Afgeleverd"
+
+msgid "Bounces"
+msgstr "Bounces"
+
+msgid "Remaining"
+msgstr "Resterend"
+
+msgid "Rate"
+msgstr "Tempo"
+
+msgid "Action"
+msgstr "Actie"
+
+msgid "running"
+msgstr "bezig"
+
+msgid "scheduled"
+msgstr "gepland"
+
+msgid "complete"
+msgstr "klaar"
+
+msgid "recipients not yet calculated"
+msgstr "ontvangers nog niet berekend"
+
+msgid "Pause"
+msgstr "Pauzeer"
+
+msgid "Resume"
+msgstr "Hervat"
+
+msgid "No scheduled, running or paused mailings, and none completed in the last 24 hours."
+msgstr "Geen geplande, lopende of gepauzeerde mailings, en niets klaar in de laatste 24 uur."
+
+msgid "Measured at"
+msgstr "Peilmoment"
+
+msgid "refresh now"
+msgstr "nu vernieuwen"
+
+msgid "auto-refresh in"
+msgstr "automatisch vernieuwen over"
+
+msgid "Pause all mail? Reminders stop immediately, mailings after the batch that is being sent now. Mail sent directly, such as confirmations, is not affected."
+msgstr "Alle mail pauzeren? Herinneringen stoppen meteen, mailings na de portie die nu verstuurd wordt. Mails die direct worden verstuurd, zoals bevestigingen, lopen gewoon door."
+
+msgid "Resume all mail? Reminders and the mailings this button paused will continue."
+msgstr "Alle mail hervatten? Herinneringen en de mailings die deze knop pauzeerde, gaan weer verder."
+
+msgid "Changing the pause state failed"
+msgstr "Pauzestand wijzigen is mislukt"
+
+msgid "Mail Dashboard"
+msgstr "Maildashboard"
+
+msgid "Sent"
+msgstr "Verstuurd"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Not sent, for example because there is no email address."
+msgstr "Niet verstuurd, bijvoorbeeld omdat er geen mailadres is."
+

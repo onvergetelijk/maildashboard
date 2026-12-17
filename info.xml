@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<extension key="maildashboard" type="module">
+  <file>maildashboard</file>
+  <name>Mail Dashboard</name>
+  <description>One page to watch the mail queue (scheduled reminders and CiviMail mailings) and one switch to pause it.</description>
+  <license>AGPL-3.0</license>
+  <authors>
+    <author>
+      <name>Onvergetelijke Zomerkampen</name>
+      <email>webteam@onvergetelijk.nl</email>
+      <role>Maintainer</role>
+    </author>
+  </authors>
+  <urls>
+    <url desc="Main Extension Page">https://github.com/onvergetelijk/maildashboard</url>
+    <url desc="Support">https://github.com/onvergetelijk/maildashboard/issues</url>
+    <url desc="Licensing">https://www.gnu.org/licenses/agpl-3.0.html</url>
+  </urls>
+  <releaseDate>2026-12-17</releaseDate>
+  <version>1.0.0</version>
+  <develStage>stable</develStage>
+  <compatibility>
+    <ver>6.14</ver>
+  </compatibility>
+  <comments>Works on its own. With the batchreminders extension installed it also shows that extension's batch state and uses its pause switch for reminders.</comments>
+  <classloader>
+    <psr0 prefix="CRM_" path="."/>
+    <psr4 prefix="Civi\" path="Civi"/>
+  </classloader>
+  <civix>
+    <namespace>CRM/Maildashboard</namespace>
+    <format>25.01.1</format>
+  </civix>
+  <mixins>
+    <mixin>menu-xml@1.0.0</mixin>
+    <mixin>setting-php@1.0.0</mixin>
+    <mixin>smarty@1.0.3</mixin>
+  </mixins>
+</extension>

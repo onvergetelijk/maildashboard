@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<menu>
+  <item>
+    <path>civicrm/maildashboard</path>
+    <page_callback>CRM_Maildashboard_Page_Dashboard</page_callback>
+    <title>Mail Dashboard</title>
+    <access_arguments>administer CiviCRM</access_arguments>
+  </item>
+</menu>
