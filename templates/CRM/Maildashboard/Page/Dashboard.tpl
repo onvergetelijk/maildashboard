@@ -35,19 +35,19 @@
     {if $dashboard.mail_pause_on}
       <span class="md-warn"><strong>{ts domain='maildashboard'}MAIL PAUSED{/ts}</strong> —
         {ts domain='maildashboard'}reminders{/ts}: {if $dashboard.mail_pause.reminders_paused}{ts domain='maildashboard'}paused{/ts}{else}{ts domain='maildashboard'}active{/ts}{/if} ·
-        {ts domain='maildashboard'}mailings{/ts}: {if $mailPauseMailingIds}{ts domain='maildashboard'}paused{/ts} ({$mailPauseMailingIds}){else}{ts domain='maildashboard'}none{/ts}{/if}.
+        {ts domain='maildashboard'}mailings{/ts}: {if $mailPauseMailingIds}{ts domain='maildashboard'}paused{/ts} ({$mailPauseMailingIds|escape}){else}{ts domain='maildashboard'}none{/ts}{/if}.
         {ts domain='maildashboard'}Mail sent directly, such as confirmations, is not affected.{/ts}
       </span>
     {/if}
   </div>
 
   {foreach from=$dashboard.warnings item=w}
-    <div class="messages status error-alert">⚠ {$w}</div>
+    <div class="messages status error-alert">⚠ {$w|escape}</div>
   {/foreach}
 
   <div class="md-tabs">
-    <a href="#reminders" data-tab="reminders">{ts domain='maildashboard'}Reminders{/ts} ({$r.total_pending})</a>
-    <a href="#mailings" data-tab="mailings">{ts domain='maildashboard'}Mailings{/ts} ({$ml.count_active}{if $ml.count_paused} + {$ml.count_paused} {ts domain='maildashboard'}paused{/ts}{/if})</a>
+    <a href="#reminders" data-tab="reminders">{ts domain='maildashboard'}Reminders{/ts} ({$r.total_pending|escape})</a>
+    <a href="#mailings" data-tab="mailings">{ts domain='maildashboard'}Mailings{/ts} ({$ml.count_active|escape}{if $ml.count_paused} + {$ml.count_paused|escape} {ts domain='maildashboard'}paused{/ts}{/if})</a>
   </div>
 
   <div class="md-tab" id="md-tab-reminders">
@@ -63,7 +63,7 @@
         <h3>{ts domain='maildashboard'}Last sent{/ts}</h3>
         {if $r.last_sent}
           <div class="val">{ts domain='maildashboard' 1=$r.minutes_ago}%1 min ago{/ts}</div>
-          <div>{$r.last_sent}</div>
+          <div>{$r.last_sent|escape}</div>
         {else}
           <div class="val">{ts domain='maildashboard'}never{/ts}</div>
         {/if}
@@ -71,14 +71,14 @@
 
       <div class="md-card">
         <h3>{ts domain='maildashboard'}Total in queue{/ts}</h3>
-        <div class="val {if $r.total_pending > 0}md-warn{else}md-ok{/if}">{$r.total_pending}</div>
+        <div class="val {if $r.total_pending > 0}md-warn{else}md-ok{/if}">{$r.total_pending|escape}</div>
         <div>{ts domain='maildashboard' 1=$r.rows|@count}across %1 reminder(s){/ts}</div>
       </div>
 
       {if $r.batch_size}
       <div class="md-card">
         <h3>{ts domain='maildashboard'}Batch size{/ts}</h3>
-        <div class="val">{$r.batch_size}</div>
+        <div class="val">{$r.batch_size|escape}</div>
         <div>{ts domain='maildashboard'}per cron run (batchreminders){/ts}</div>
       </div>
       {/if}
@@ -86,7 +86,7 @@
       <div class="md-card" title="{ts domain='maildashboard'}Based on the actual sending rate of the last 6 hours; pauses are left out.{/ts}">
         <h3>{ts domain='maildashboard'}ETA{/ts}</h3>
         {if $r.eta.status eq 'estimate'}
-          <div class="val">{$r.eta.time|substr:11:5}</div>
+          <div class="val">{$r.eta.time|substr:11:5|escape}</div>
           <div>{ts domain='maildashboard' 1=$r.eta.label 2=$r.rate_per_minute}in %1 · %2 per minute{/ts}</div>
         {elseif $r.eta.status eq 'paused'}
           <div class="val md-warn">{ts domain='maildashboard'}paused{/ts}</div>
@@ -107,10 +107,10 @@
       </div>
 
       {foreach from=$dashboard.reminder_cards item=c}
-      <div class="md-card"{if !empty($c.tooltip)} title="{$c.tooltip}"{/if}>
-        <h3>{$c.title}</h3>
-        <div class="val {if $c.status eq 'ok'}md-ok{elseif $c.status eq 'warn'}md-warn{/if}">{$c.value}</div>
-        <div>{if !empty($c.sub)}{$c.sub}{else}&nbsp;{/if}</div>
+      <div class="md-card"{if !empty($c.tooltip)} title="{$c.tooltip|escape}"{/if}>
+        <h3>{$c.title|escape}</h3>
+        <div class="val {if $c.status eq 'ok'}md-ok{elseif $c.status eq 'warn'}md-warn{/if}">{$c.value|escape}</div>
+        <div>{if !empty($c.sub)}{$c.sub|escape}{else}&nbsp;{/if}</div>
       </div>
       {/foreach}
     </div>
@@ -118,7 +118,7 @@
     {if $r.template_drift}
       <div class="messages status">
         {ts domain='maildashboard'}Reminder text differs from its template (still sending the old text){/ts}:
-        {foreach from=$r.template_drift item=d name=dr}<a href="{crmURL p='civicrm/admin/scheduleReminders/edit' q="action=update&id=`$d.id`&reset=1"}" target="_blank">{$d.id}</a> {$d.title}{if !$smarty.foreach.dr.last}, {/if}{/foreach}
+        {foreach from=$r.template_drift item=d name=dr}<a href="{crmURL p='civicrm/admin/scheduleReminders/edit' q="action=update&id=`$d.id`&reset=1"}" target="_blank">{$d.id|escape}</a> {$d.title|escape}{if !$smarty.foreach.dr.last}, {/if}{/foreach}
       </div>
     {/if}
 
@@ -130,7 +130,7 @@
           <th>{ts domain='maildashboard'}Reminder{/ts}</th>
           <th>{ts domain='maildashboard'}Template{/ts}</th>
           <th>{ts domain='maildashboard'}Offset{/ts}</th>
-          {foreach from=$dashboard.reminder_columns item=label}<th>{$label}</th>{/foreach}
+          {foreach from=$dashboard.reminder_columns item=label}<th>{$label|escape}</th>{/foreach}
           <th>{ts domain='maildashboard'}Waiting{/ts}</th>
           {if $dashboard.has_batchreminders}<th>{ts domain='maildashboard'}Next run{/ts}</th>{/if}
           <th>{ts domain='maildashboard'}Status{/ts}</th>
@@ -139,13 +139,13 @@
       <tbody>
         {foreach from=$r.rows item=row}
         <tr class="{if $row.blocked}md-blocked{/if}">
-          <td><a href="{crmURL p='civicrm/admin/scheduleReminders/edit' q="action=update&id=`$row.id`&reset=1"}" target="_blank">{$row.id}</a></td>
-          <td>{$row.title}{if !$row.is_active} <span class="md-inactive">({ts domain='maildashboard'}inactive{/ts})</span>{/if}</td>
-          <td>{if $row.template_id}<a href="{crmURL p='civicrm/admin/messageTemplates/add' q="action=update&id=`$row.template_id`&reset=1"}" target="_blank">{$row.template_id}</a> {$row.template_title}{else}—{/if}</td>
-          <td>{$row.offset_label}</td>
-          {foreach from=$dashboard.reminder_columns key=col item=label}<td>{$row.extra.$col|default:''}</td>{/foreach}
-          <td><strong>{$row.pending}</strong></td>
-          {if $dashboard.has_batchreminders}<td>{if $row.blocked}—{else}{$row.next_run}{/if}</td>{/if}
+          <td><a href="{crmURL p='civicrm/admin/scheduleReminders/edit' q="action=update&id=`$row.id`&reset=1"}" target="_blank">{$row.id|escape}</a></td>
+          <td>{$row.title|escape}{if !$row.is_active} <span class="md-inactive">({ts domain='maildashboard'}inactive{/ts})</span>{/if}</td>
+          <td>{if $row.template_id}<a href="{crmURL p='civicrm/admin/messageTemplates/add' q="action=update&id=`$row.template_id`&reset=1"}" target="_blank">{$row.template_id|escape}</a> {$row.template_title|escape}{else}—{/if}</td>
+          <td>{$row.offset_label|escape}</td>
+          {foreach from=$dashboard.reminder_columns key=col item=label}<td>{$row.extra.$col|escape|default:''}</td>{/foreach}
+          <td><strong>{$row.pending|escape}</strong></td>
+          {if $dashboard.has_batchreminders}<td>{if $row.blocked}—{else}{$row.next_run|escape}{/if}</td>{/if}
           <td>{if $row.blocked}<span class="md-warn">{ts domain='maildashboard'}blocked{/ts}</span>{else}<span class="md-ok">{ts domain='maildashboard'}waiting{/ts}</span>{/if}</td>
         </tr>
         {foreachelse}
@@ -167,10 +167,10 @@
       <tbody>
         {foreach from=$r.recent item=x}
         <tr>
-          <td>{$x.title}</td>
-          <td>{$x.sent}</td>
-          <td>{if $x.failed}<span class="md-warn" title="{ts domain='maildashboard'}Not sent, for example because there is no email address.{/ts}">{$x.failed}</span>{else}0{/if}</td>
-          <td>{$x.last_sent|default:'—'}</td>
+          <td>{$x.title|escape}</td>
+          <td>{$x.sent|escape}</td>
+          <td>{if $x.failed}<span class="md-warn" title="{ts domain='maildashboard'}Not sent, for example because there is no email address.{/ts}">{$x.failed|escape}</span>{else}0{/if}</td>
+          <td>{$x.last_sent|escape|default:'—'}</td>
         </tr>
         {foreachelse}
         <tr><td colspan="4">{ts domain='maildashboard'}Nothing sent in the last 3 hours.{/ts}</td></tr>
@@ -185,24 +185,24 @@
     <div class="md-grid">
       <div class="md-card">
         <h3>{ts domain='maildashboard'}Scheduled or running{/ts}</h3>
-        <div class="val">{$ml.count_active}</div>
+        <div class="val">{$ml.count_active|escape}</div>
         <div>{if $ml.count_paused}{ts domain='maildashboard' 1=$ml.count_paused}%1 paused{/ts}{else}{ts domain='maildashboard'}nothing paused{/ts}{/if}</div>
       </div>
       <div class="md-card">
         <h3>{ts domain='maildashboard'}Last delivery{/ts}</h3>
-        <div class="val">{if $ml.last_delivery}{$ml.last_delivery|substr:11:5}{else}—{/if}</div>
-        <div>{if $ml.last_delivery}{$ml.last_delivery}{else}{ts domain='maildashboard'}none in this list{/ts}{/if}</div>
+        <div class="val">{if $ml.last_delivery}{$ml.last_delivery|substr:11:5|escape}{else}—{/if}</div>
+        <div>{if $ml.last_delivery}{$ml.last_delivery|escape}{else}{ts domain='maildashboard'}none in this list{/ts}{/if}</div>
       </div>
       <div class="md-card" title="{ts domain='maildashboard'}Set in Administer > CiviMail > Mailer Settings.{/ts}">
         <h3>{ts domain='maildashboard'}Batch size{/ts}</h3>
-        <div class="val">{$ml.batch|default:'—'}</div>
+        <div class="val">{$ml.batch|escape|default:'—'}</div>
         <div>{ts domain='maildashboard' 1=$ml.throttle_ms}per cron run · %1 ms between mails{/ts}</div>
       </div>
       {foreach from=$dashboard.mailing_cards item=c}
-      <div class="md-card"{if !empty($c.tooltip)} title="{$c.tooltip}"{/if}>
-        <h3>{$c.title}</h3>
-        <div class="val {if $c.status eq 'ok'}md-ok{elseif $c.status eq 'warn'}md-warn{/if}">{$c.value}</div>
-        <div>{if !empty($c.sub)}{$c.sub}{else}&nbsp;{/if}</div>
+      <div class="md-card"{if !empty($c.tooltip)} title="{$c.tooltip|escape}"{/if}>
+        <h3>{$c.title|escape}</h3>
+        <div class="val {if $c.status eq 'ok'}md-ok{elseif $c.status eq 'warn'}md-warn{/if}">{$c.value|escape}</div>
+        <div>{if !empty($c.sub)}{$c.sub|escape}{else}&nbsp;{/if}</div>
       </div>
       {/foreach}
     </div>
@@ -227,16 +227,16 @@
       <tbody>
         {foreach from=$ml.rows item=m}
         <tr class="{if $m.status eq 'Paused'}md-blocked{/if}">
-          <td><a href="{crmURL p='civicrm/mailing/report' q="mid=`$m.id`&reset=1"}" target="_blank">{$m.id}</a></td>
-          <td>{$m.name}<br><small>{$m.subject|truncate:80}</small></td>
-          <td>{if $m.status eq 'Paused'}<span class="md-warn">{ts domain='maildashboard'}paused{/ts}</span>{elseif $m.status eq 'Running'}{ts domain='maildashboard'}running{/ts}{elseif $m.status eq 'Scheduled'}{ts domain='maildashboard'}scheduled{/ts}{elseif $m.status eq 'Complete'}<span class="md-ok">{ts domain='maildashboard'}complete{/ts}</span> {$m.completed|substr:11:5}{else}{$m.status}{/if}</td>
-          <td>{$m.scheduled}</td>
-          <td>{if $m.total}<span class="md-bar"><span style="width: {$m.percent}%"></span></span> {$m.percent}%{else}<small>{ts domain='maildashboard'}recipients not yet calculated{/ts}</small>{/if}</td>
-          <td>{$m.delivered}{if $m.total} / {$m.total}{/if}</td>
-          <td>{$m.bounces}</td>
-          <td><strong>{$m.remaining}</strong></td>
-          <td>{if $m.rate > 0}{$m.rate}/min{else}—{/if}</td>
-          <td>{$m.eta|default:'—'}</td>
+          <td><a href="{crmURL p='civicrm/mailing/report' q="mid=`$m.id`&reset=1"}" target="_blank">{$m.id|escape}</a></td>
+          <td>{$m.name|escape}<br><small>{$m.subject|truncate:80|escape}</small></td>
+          <td>{if $m.status eq 'Paused'}<span class="md-warn">{ts domain='maildashboard'}paused{/ts}</span>{elseif $m.status eq 'Running'}{ts domain='maildashboard'}running{/ts}{elseif $m.status eq 'Scheduled'}{ts domain='maildashboard'}scheduled{/ts}{elseif $m.status eq 'Complete'}<span class="md-ok">{ts domain='maildashboard'}complete{/ts}</span> {$m.completed|substr:11:5|escape}{else}{$m.status|escape}{/if}</td>
+          <td>{$m.scheduled|escape}</td>
+          <td>{if $m.total}<span class="md-bar"><span style="width: {$m.percent|escape}%"></span></span> {$m.percent|escape}%{else}<small>{ts domain='maildashboard'}recipients not yet calculated{/ts}</small>{/if}</td>
+          <td>{$m.delivered|escape}{if $m.total} / {$m.total|escape}{/if}</td>
+          <td>{$m.bounces|escape}</td>
+          <td><strong>{$m.remaining|escape}</strong></td>
+          <td>{if $m.rate > 0}{$m.rate|escape}/min{else}—{/if}</td>
+          <td>{$m.eta|escape|default:'—'}</td>
           <td>
             {if $m.can_pause}<a class="crm-popup" href="{crmURL p='civicrm/mailing/action' q="action=close&mid=`$m.id`&reset=1"}">{ts domain='maildashboard'}Pause{/ts}</a>{/if}
             {if $m.can_resume}<a class="crm-popup" href="{crmURL p='civicrm/mailing/action' q="action=reopen&mid=`$m.id`&reset=1"}">{ts domain='maildashboard'}Resume{/ts}</a>{/if}
@@ -251,7 +251,7 @@
   </div>
 
   <p class="md-refresh">
-    {ts domain='maildashboard'}Measured at{/ts}: {$now} — <a href="#" onclick="location.reload(); return false;">{ts domain='maildashboard'}refresh now{/ts}</a> ·
+    {ts domain='maildashboard'}Measured at{/ts}: {$now|escape} — <a href="#" onclick="location.reload(); return false;">{ts domain='maildashboard'}refresh now{/ts}</a> ·
     {ts domain='maildashboard'}auto-refresh in{/ts} <span id="md-autorefresh">30</span>s
   </p>
 
